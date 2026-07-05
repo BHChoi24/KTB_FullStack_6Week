@@ -1,0 +1,43 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.16'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'kr.adapterz'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	//H2 DB 연결 - 미니 퀘스트 -> 1단계: 의존성 추가
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	//implementation 'org.springframework.boot:spring-boot-starter-jdbc' // 선택: 코드로 쿼리 테스트 시 권장
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	runtimeOnly 'com.h2database:h2' // H2는 런타임 의존성으로 추가
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	//여기까지 교재
+
+
+	implementation 'com.github.gavlyukovskiy:p6spy-spring-boot-starter:1.12.0' //스프링테이터JPA 실습, p6spy 라이브러리를 추가 p6spy는 바인딩된 실제 SQL(물음표가 값으로 치환된 쿼리)과 실행 시간, 커넥션/카테고리 정보를 로그로 남겨 디버깅, 분석에 유용
+	implementation 'org.springframework.boot:spring-boot-starter'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	//Lombok 추가
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	//본 포함되지 않으므로 별도의 validation 의존성을 추가
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+}
